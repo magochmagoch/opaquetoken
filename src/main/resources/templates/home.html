@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Homepage</title>
+</head>
+<body>
+<h2>Username: <span th:text="${username}"></span></h2>
+<p>Session ID: <code th:text="${sessionId}"></code></p>
+
+<form action="/logout" method="post">
+    <button type="submit">Log Out</button>
+</form>
+</body>
+</html>
