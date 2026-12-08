@@ -1,4 +1,4 @@
-package org.example.sessionbased.model;
+package org.example.opaquetoken.model;
 
 import jakarta.persistence.*;
 

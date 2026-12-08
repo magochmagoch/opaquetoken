@@ -1,15 +1,46 @@
 <!DOCTYPE html>
-<html xmlns:th="http://thymeleaf.org" lang="ru">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <title>Homepage</title>
 </head>
 <body>
-<h2>Username: <span th:text="${username}"></span></h2>
-<p>Session ID: <code th:text="${sessionId}"></code></p>
+<div id="content" style="display: none;">
+    <h2>Username: <span id="username"></span></h2>
+    <p>Opaque Token: <code id="token"></code></p>
+    <button id="logoutBtn">Log Out</button>
+</div>
 
-<form action="/logout" method="post">
-    <button type="submit">Log Out</button>
-</form>
+<script>
+    const token = localStorage.getItem('token');
+
+    if (!token) {
+        window.location.href = '/login';
+    } else {
+        fetch('/me', {
+            headers: { 'Authorization': 'Bearer ' + token }
+        })
+            .then(async res => {
+                if (!res.ok) {
+                    localStorage.removeItem('token');
+                    window.location.href = '/login';
+                    return;
+                }
+                const data = await res.json();
+                document.getElementById('username').textContent = data.username;
+                document.getElementById('token').textContent = data.token;
+                document.getElementById('content').style.display = 'block';
+            });
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await fetch('/logout', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + token }
+        });
+        localStorage.removeItem('token');
+        window.location.href = '/login';
+    });
+</script>
 </body>
 </html>

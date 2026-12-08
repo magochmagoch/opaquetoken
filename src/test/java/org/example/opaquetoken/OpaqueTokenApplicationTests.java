@@ -1,10 +1,10 @@
-package org.example.sessionbased;
+package org.example.opaquetoken;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class SessionbasedApplicationTests {
+class OpaqueTokenApplicationTests {
 
     @Test
     void contextLoads() {
